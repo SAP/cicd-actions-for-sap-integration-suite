@@ -20,7 +20,7 @@ Your repository requires a single directory:
 
 #### 2. Create Required Branches
 
-Two branches must exist in your repository before the CI/CD workflows can run successfully. Neither is created automatically by the setup or sync process -- create them now from your default branch (`main`):
+Two branches must exist in your repository before the CI/CD workflows can run successfully. Neither is created automatically by the setup or sync process — create them now from your default branch (`main`):
 
 | Branch | Type | Purpose |
 |---|---|---|
@@ -34,8 +34,8 @@ git checkout main
 git checkout -b download && git push origin download
 ```
 
-> **Note:** `development` is a permanent branch -- it must always exist.
-> `download` is a utility branch -- you can delete and recreate it whenever needed.
+> **Note:** `development` is a permanent branch — it must always exist.
+> `download` is a utility branch — you can delete and recreate it whenever needed.
 
 ---
 
