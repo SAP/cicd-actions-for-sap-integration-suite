@@ -18,7 +18,28 @@ Your repository requires a single directory:
 
 > **⚠️ Required GitHub environment names:** The CI/CD pipeline workflows require GitHub environments named exactly **`DEV`** and **`TST`**. These names are hardcoded in the pipeline flows — use different names and those workflows will fail. Additional environments (`PRD`, `POC`, etc.) are optional and appear automatically in all dropdowns once configured with BTP credentials.
 
-#### 2. Bootstrap the Sync Workflow
+#### 2. Create Required Branches
+
+Two branches must exist in your repository before the CI/CD workflows can run successfully. Neither is created automatically by the setup or sync process -- create them now from your default branch (`main`):
+
+| Branch | Type | Purpose |
+|---|---|---|
+| `development` | Permanent | Transport branch: artifacts are downloaded here and deployed to TST from here |
+| `download` | Temporary utility | Ad-hoc downloads and migration of flows not yet managed by CICD |
+
+```bash
+git checkout main
+git checkout -b development && git push origin development
+git checkout main
+git checkout -b download && git push origin download
+```
+
+> **Note:** `development` is a permanent branch -- it must always exist.
+> `download` is a utility branch -- you can delete and recreate it whenever needed.
+
+---
+
+#### 3. Bootstrap the Sync Workflow
 
 Instead of copying all workflow files manually, you only need to copy **one file** — the template sync workflow. It will pull all remaining templates automatically.
 
@@ -26,7 +47,7 @@ Instead of copying all workflow files manually, you only need to copy **one file
 2. Copy **`sync-cicd-templates.yml`** to your repository's `.github/workflows/` directory.
 3. No reference adjustments are needed — the workflow reads `GIT_CICD_ORGREPO` and `GIT_CICD_REF` from your repository variables and applies them automatically on every sync.
 
-#### 3. Complete GitHub Environment Setup
+#### 4. Complete GitHub Environment Setup
 
 Before running the sync, configure all required variables and secrets as described in [Setup GIT Environment](setup-git-env.md). Pay particular attention to:
 
@@ -35,7 +56,7 @@ Before running the sync, configure all required variables and secrets as describ
 - `GIT_GITHUB_APP_ID` + `GIT_GITHUB_APP_PRIVATE_KEY` — consumer bot app (required)
 - `GIT_CICD_APP_ID` + `GIT_CICD_APP_PRIVATE_KEY` — CICD reader app (required)
 
-#### 4. Run the Initial Sync
+#### 5. Run the Initial Sync
 
 Once variables and secrets are in place:
 
